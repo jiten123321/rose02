@@ -70,7 +70,7 @@
   .head{transform-origin:0 0;animation:sway 13s ease-in-out infinite alternate;}
   @keyframes sway{from{transform:rotate(-.9deg)}to{transform:rotate(.9deg)}}
 
-  /* the line writes itself once the flowers are open */
+  /* the line writes itself on load, before anything else */
   .note{
     text-align:center;margin:clamp(2px,1.4vw,8px) 0 0;
     font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
@@ -79,17 +79,19 @@
   }
   .ink{
     display:inline-block;position:relative;
-    -webkit-clip-path:inset(0 102% -20% -2%);clip-path:inset(0 102% -20% -2%);
-    transition:-webkit-clip-path 3.4s cubic-bezier(.45,.05,.25,1),clip-path 3.4s cubic-bezier(.45,.05,.25,1);
-    transition-delay:9.3s;
+    -webkit-clip-path:inset(0 -2% -20% -2%);clip-path:inset(0 -2% -20% -2%);
+    animation:write 3.4s cubic-bezier(.45,.05,.25,1) .5s both;
   }
-  #bloom:checked ~ .wrap .ink{-webkit-clip-path:inset(0 -2% -20% -2%);clip-path:inset(0 -2% -20% -2%);}
+  @keyframes write{
+    from{-webkit-clip-path:inset(0 102% -20% -2%);clip-path:inset(0 102% -20% -2%);}
+    to{-webkit-clip-path:inset(0 -2% -20% -2%);clip-path:inset(0 -2% -20% -2%);}
+  }
   .underline{
-    display:block;height:1px;width:0;margin:clamp(6px,1.6vw,10px) auto 0;
+    display:block;height:1px;width:min(72%,300px);margin:clamp(6px,1.6vw,10px) auto 0;
     background:linear-gradient(90deg,rgba(109,51,82,.05),rgba(109,51,82,.5),rgba(109,51,82,.05));
-    transition:width 2.4s ease;transition-delay:12.5s;
+    animation:draw 2.4s ease 3.6s both;
   }
-  #bloom:checked ~ .wrap .underline{width:min(72%,300px);}
+  @keyframes draw{from{width:0}to{width:min(72%,300px)}}
 
   .btn{
     display:flex;align-items:center;justify-content:center;
@@ -133,8 +135,9 @@
 
   @media (prefers-reduced-motion:reduce){
     .glitter{display:none}
-    .grow,.leaf-g,.petal,.wash,.ink,.underline,.ribbon,.cutends,.paperback,.paperfront{
+    .grow,.leaf-g,.petal,.wash,.ribbon,.cutends,.paperback,.paperfront{
       transition-duration:.4s !important;transition-delay:0s !important;}
+    .ink,.underline{animation:none !important;}
     .head{animation:none}
   }
 </style>
